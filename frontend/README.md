@@ -37,8 +37,26 @@ npm run build
 npm run preview
 ```
 
+## Deploy Backend Publik
+Gunakan file `render.yaml` di root repo untuk men-deploy API Express ke [Render](https://render.com):
+
+1. Push repo ke GitHub lalu hubungkan ke Render → **New +** → **Blueprint**.
+2. Render otomatis membaca `render.yaml` dan membuat service web dengan root `api/`.
+3. Pada tab **Environment** di Render, isi variabel berikut dengan nilai milik Supabase:
+  - `SUPABASE_URL`
+  - `SUPABASE_SERVICE_ROLE_KEY`
+  - Opsional: override nama/sort kolom tabel jika berbeda dari default.
+4. Deploy; Render akan memberi domain publik, misalnya `https://habit-api.onrender.com`. Semua endpoint tersedia di `https://habit-api.onrender.com/api/...`.
+
+Alternatif hosting lain (Railway, Fly.io, VPS) juga bisa digunakan asalkan menjalankan `npm run start` di folder `api/` dan meneruskan variabel `.env` yang sama.
+
+## Hubungkan Frontend Produksi
+1. Buat file `.env` di `frontend/` atau atur variabel project di Vercel dengan kunci `VITE_API_URL` dan nilai URL backend publik (contoh `https://habit-api.onrender.com/api`).
+2. Redeploy frontend di Vercel. Build Vite otomatis membaca `VITE_API_URL` sehingga request tidak lagi ke `http://localhost:4100`.
+3. Untuk pengembangan lokal gunakan `.env` berdasarkan `.env.example` (default ke `http://localhost:4100/api`).
+
 ## Pengaturan Penting
-- Base URL API diset di `src/api/client.ts` (default `http://localhost:4100/api`) dan bisa diubah lewat env `VITE_API_URL`.
+- Base URL API diset di `src/api/client.ts` (default `http://localhost:4100/api`) dan bisa diubah lewat env `VITE_API_URL` (`.env.example` disediakan).
 - Manifest PWA: `public/manifest.webmanifest`.
 - Service worker: `public/sw.js`, diregistrasi melalui `src/pwa/register-sw.ts`.
 - Style global berada di `src/styles/global.css` dan komponen di `src/styles/components.css`.

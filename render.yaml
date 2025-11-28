@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: habit-sehat-api
+    env: node
+    plan: free
+    rootDir: api
+    buildCommand: npm install
+    startCommand: npm run start
+    envVars:
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_FOODS_TABLE
+        value: healthy_foods
+      - key: SUPABASE_DRINKS_TABLE
+        value: healthy_drinks
+      - key: SUPABASE_SPORTS_TABLE
+        value: healthy_exercises
+      - key: SUPABASE_MOTIVATIONS_TABLE
+        value: student_motivations
+      - key: SUPABASE_FOOD_SORT_COLUMN
+        value: name
+      - key: SUPABASE_DRINK_SORT_COLUMN
+        value: name
+      - key: SUPABASE_SPORT_SORT_COLUMN
+        value: name
+      - key: SUPABASE_MOTIVATION_SORT_COLUMN
+        value: id
